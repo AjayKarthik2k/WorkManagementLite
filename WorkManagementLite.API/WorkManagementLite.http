@@ -1,0 +1,6 @@
+@WorkManagementLite_HostAddress = http://localhost:5091
+
+GET {{WorkManagementLite_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
