@@ -1,6 +1,6 @@
 <Solution>
   <Project Path="WorkManagementLite.API/WorkManagementLite.API.csproj" />
-  <Project Path="WorkManagementLite.Application/WorkManagementLite.Application.csproj" />
   <Project Path="WorkManagementLite.Domain/WorkManagementLite.Domain.csproj" />
   <Project Path="WorkManagementLite.Infrastructure/WorkManagementLite.Infrastructure.csproj" />
+  <Project Path="WorkManagementLite.Application/WorkManagementLite.Application.csproj" />
 </Solution>

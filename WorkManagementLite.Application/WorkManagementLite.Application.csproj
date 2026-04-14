@@ -6,4 +6,14 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="../WorkManagementLite.Domain/WorkManagementLite.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="DTOs/Projects/" />
+    <Folder Include="Handlers/" />
+    <Folder Include="Repositories/" />
+  </ItemGroup>
+
 </Project>
