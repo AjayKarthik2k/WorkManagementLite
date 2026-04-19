@@ -53,3 +53,7 @@ CodeCoverage/
 *.VisualState.xml
 TestResult.xml
 nunit-*.xml
+
+# Local runtime files
+WorkManagementLite.API/Data/
+WorkManagementLite.API/Http/

@@ -1,6 +1,18 @@
+using Microsoft.EntityFrameworkCore;
+using WorkManagementLite.Application.Handlers;
+using WorkManagementLite.Application.Projects;
+using WorkManagementLite.Infrastructure;
+using WorkManagementLite.Infrastructure.Repositories;
+using WorkManagementLite.Infrastructure.Session;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+builder.Services.AddScoped<ISessionContext, MockSessionContext>();
+builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
+builder.Services.AddScoped<ProjectHandler>();
+builder.Services.AddDbContext<DatabaseContext>(options =>
+    options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 var app = builder.Build();
 
@@ -9,5 +21,11 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
+
+app.MapPost("/projects", async (CreateProjectRequest projectRequest, ProjectHandler handler) =>
+{
+    var response = await handler.CreateProjectAsync(projectRequest);
+    return Results.Created($"/projects/{response.Id}", response);
+});
 
 app.Run();

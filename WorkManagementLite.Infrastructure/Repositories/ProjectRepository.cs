@@ -1,4 +1,5 @@
 using System;
+using Microsoft.EntityFrameworkCore;
 using WorkManagementLite.Application.Projects;
 using WorkManagementLite.Domain.Entities;
 
@@ -7,15 +8,19 @@ namespace WorkManagementLite.Infrastructure.Repositories;
 public class ProjectRepository : IProjectRepository
 {
     private readonly DatabaseContext _context;
+    private readonly ISessionContext _sessionContext;
 
-    public ProjectRepository(DatabaseContext context)
+    public ProjectRepository(DatabaseContext context, ISessionContext sessionContext)
     {
         _context = context;
+        _sessionContext = sessionContext;
     }
 
-    public Task<Project> CreateProjectAsync(Project project)
+    public async Task<Project> CreateProjectAsync(Project project)
     {
-        throw new NotImplementedException();
+        await _context.Projects.AddAsync(project);
+        await _context.SaveChangesAsync();
+        return project;
     }
 
     public async Task<Project> GetProjecctByIdAsync(long id)
@@ -24,9 +29,9 @@ public class ProjectRepository : IProjectRepository
 
     }
 
-    public Task<bool> IsProjectNameUniqueAsync(string name)
+    public async Task<bool> IsProjectNameUniqueAsync(string name)
     {
-        throw new NotImplementedException();
+        return !await _context.Projects.AnyAsync(x => x.TenantId == _sessionContext.TenantId && x.Name.Equals(name));
     }
 
     public Task<Project> UpdateProjectAsync(Project project)
