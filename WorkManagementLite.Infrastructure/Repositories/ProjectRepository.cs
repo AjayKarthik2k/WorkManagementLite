@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using Microsoft.EntityFrameworkCore;
 using WorkManagementLite.Application.Projects;
 using WorkManagementLite.Domain.Entities;
@@ -23,19 +25,39 @@ public class ProjectRepository : IProjectRepository
         return project;
     }
 
-    public async Task<Project> GetProjecctByIdAsync(long id)
+    public async Task<Project> GetProjectByIdAsync(long id)
     {
-        throw new NotImplementedException();
+        return await _context.Projects
+            .Where(x => x.TenantId == _sessionContext.TenantId && x.Id == id)
+            .FirstOrDefaultAsync();
+    }
 
+    public async Task<IEnumerable<Project>> GetAllProjectsByTenantAsync(long tenantId)
+    {
+        return await _context.Projects
+            .Where(x => x.TenantId == tenantId)
+            .ToListAsync();
     }
 
     public async Task<bool> IsProjectNameUniqueAsync(string name)
     {
-        return !await _context.Projects.AnyAsync(x => x.TenantId == _sessionContext.TenantId && x.Name.Equals(name));
+        return !await _context.Projects
+            .AnyAsync(x => x.TenantId == _sessionContext.TenantId && x.Name.Equals(name));
     }
 
-    public Task<Project> UpdateProjectAsync(Project project)
+    public async Task UpdateProjectAsync(Project project)
     {
-        throw new NotImplementedException();
+        _context.Projects.Update(project);
+        await _context.SaveChangesAsync();
+    }
+
+    public async Task DeleteProjectAsync(long id)
+    {
+        var project = await GetProjectByIdAsync(id);
+        if (project != null)
+        {
+            _context.Projects.Remove(project);
+            await _context.SaveChangesAsync();
+        }
     }
 }

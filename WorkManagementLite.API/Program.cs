@@ -22,10 +22,15 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-app.MapPost("/projects", async (CreateProjectRequest projectRequest, ProjectHandler handler) =>
-{
-    var response = await handler.CreateProjectAsync(projectRequest);
-    return Results.Created($"/projects/{response.Id}", response);
-});
+// app.MapGet("/{id}", async (long id, ProjectHandler handler) =>
+// {
+//     return await handler.GetProjectByIdAsync(id);
+// });
 
-app.Run();
+// app.MapPost("/projects", async (CreateProjectRequest projectRequest, ProjectHandler handler) =>
+// {
+//     var response = await handler.CreateProjectAsync(projectRequest);
+//     return Results.Created($"/projects/{response.Id}", response);
+// });
+
+// app.Run();

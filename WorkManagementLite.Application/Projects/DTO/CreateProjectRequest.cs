@@ -1,6 +1,6 @@
 using System;
 
-namespace WorkManagementLite.Application.Projects;
+namespace WorkManagementLite.Application.Projects.DTO;
 
 public class CreateProjectRequest
 {
