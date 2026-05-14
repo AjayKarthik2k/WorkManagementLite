@@ -4,9 +4,9 @@ namespace WorkManagementLite.Domain.Entities;
 
 public class Project : BaseEntity
 {
-    public string Name { get; set; }
-    public string Description { get; set; }
-    public bool IsArchived { get; set; }
+    public string Name { get; private set; }
+    public string Description { get; private set; }
+    public bool IsArchived { get; private set; }
     public Project(string Name, string Description, long TenantId)
     {
         if (string.IsNullOrEmpty(Name))
