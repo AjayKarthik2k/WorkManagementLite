@@ -30,7 +30,7 @@ public class Project : BaseEntity
         {
             throw new ArgumentException("Project must be associated with a valid tenant.");
         }
-        
+
         if (string.IsNullOrEmpty(Name))
         {
             throw new ArgumentException("Project name cannot be null or empty.");

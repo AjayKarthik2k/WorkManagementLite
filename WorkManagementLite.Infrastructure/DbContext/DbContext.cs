@@ -10,5 +10,6 @@ namespace WorkManagementLite.Infrastructure
         {
         }
         public DbSet<Project> Projects { get; set; }
+        public DbSet<ProjectTask> ProjectTasks { get; set; }
     }
 }
