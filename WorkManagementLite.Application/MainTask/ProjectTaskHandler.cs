@@ -55,4 +55,23 @@ public class ProjectTaskHandler
             DeliveryDate = task.DeliveryDate
         });
     }
+
+    public async Task<Result<GetProjectTaskQueryResponse>> GetProjectTasks(GetProjectTasksRequest projectTasksRequest)
+    {
+        if (projectTasksRequest == null)
+            throw new InvalidDataException("Project tasks request is empty or null");
+
+        if (!_sessionContext.IsAuthenticated)
+            throw new UnauthorizedAccessException("User is not authenticated");
+
+        var tasks = await _projectTaskRepository.GetProjectTasksAsync(projectTasksRequest);
+
+        GetProjectTaskQueryResponse response = new GetProjectTaskQueryResponse
+        {
+            Items = tasks,
+            TotalCount = tasks.Count
+        };
+
+        return Result<GetProjectTaskQueryResponse>.Success(response);
+    }
 }

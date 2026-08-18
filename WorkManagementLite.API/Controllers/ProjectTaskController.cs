@@ -28,5 +28,18 @@ namespace WorkManagementLite.API.Controllers
                 return BadRequest(result.ErrorMessage);
             }
         }
+        [HttpGet]
+        public async Task<ActionResult<GetProjectTaskQueryResponse>> GetProjectTasks([FromQuery] GetProjectTasksRequest request)
+        {
+            var result = await _projectTaskHandler.GetProjectTasks(request);
+            if (result.IsSuccess)
+            {
+                return Ok(result.Data);
+            }
+            else
+            {
+                return BadRequest(result.ErrorMessage);
+            }
+        }
     }
 }
